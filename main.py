@@ -1,15 +1,13 @@
-#!/usr/bin/env python3
-"""The 3 A.M. Refactor Commit Message: writes /output/entry.txt."""
-from pathlib import Path
+"""The 3 A.M. Refactor Commit Message: writes the line to /output/entry.txt."""
+import pathlib
 
-LINE = "refactor: deleted the error paths, they were never covered"
-
-
-def main() -> None:
-    out = Path("/output")
-    out.mkdir(parents=True, exist_ok=True)
-    (out / "entry.txt").write_text(LINE, encoding="utf-8")
+TEXT = "refactor: deleted the error paths, they were never covered"
 
 
-if __name__ == "__main__":
-    main()
+def write_entry() -> None:
+    target = pathlib.Path("/output")
+    target.mkdir(exist_ok=True, parents=True)
+    (target / "entry.txt").write_text(TEXT, encoding="utf-8")
+
+
+write_entry()
